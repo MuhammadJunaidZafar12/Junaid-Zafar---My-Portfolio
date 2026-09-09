@@ -175,8 +175,14 @@
     let portfolioContainer = select('.portfolio-container');
     if (portfolioContainer) {
       let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item'
+        itemSelector: '.portfolio-item',
+        layoutMode: 'fitRows'
       });
+
+      // Recalculate layout after images load
+      setTimeout(() => {
+        portfolioIsotope.layout();
+      }, 300);
 
       let portfolioFilters = select('#portfolio-flters li', true);
 
